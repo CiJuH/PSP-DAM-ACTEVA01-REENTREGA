@@ -1,0 +1,34 @@
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+
+public class Repartidor {
+
+	public static final String FIN_PEDIDOS = "__FIN__";
+	public static void main(String[] args) throws Exception {
+		
+		// BufferedReader para leer los pedidos listos del Cocinero
+		try (BufferedReader entrada = new BufferedReader(new InputStreamReader(System.in))) {
+			// Ya no nos hace falta el writer
+			
+			String pedidoListo;
+			
+			while ((pedidoListo = entrada.readLine()) != null) {
+				
+				if (FIN_PEDIDOS.equals(pedidoListo)) { // Señal de fin
+					System.err.println("[Repartidor] FIN recibido -> terminado");
+					break;
+				}
+				
+				// Simulamos el tiempo de entrega: entre 400 y 900 ms
+				Thread.sleep(400 + (long)(Math.random() * 500));
+				
+				// Mostramos en pantalla que el pedido ha sido entregado
+				System.out.println("[Repartidor] Entregado: " + pedidoListo);
+			}
+			
+		}
+
+	}
+
+}

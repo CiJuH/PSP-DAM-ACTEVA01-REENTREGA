@@ -1,0 +1,16 @@
+import java.io.PrintWriter;
+
+public class Cliente {
+
+	// Señal que indica que no habrá más pedidos
+	public static final String FIN = "__FIN__";
+
+	public static void main(String[] args) {
+	
+		int totalPedidos = (int)((Math.random()+5) * 20);
+		long pausaEntrePedidos = (int)((Math.random()+50) * 300)
+		
+
+	}
+
+}

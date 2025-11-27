@@ -1,0 +1,38 @@
+import java.io.PrintWriter;
+
+public class Cliente {
+
+	// Señal que indica que no habrá más pedidos
+	public static final String FIN = "__FIN__";
+
+	public static void main(String[] args) throws Exception {
+	
+		int totalPedidos = (int)(5 + (long)(Math.random() * 21));	// número de pedidos que se generarán (entre 55 y 20)
+		long pausaEntrePedidos = (int)(50 + (long)(Math.random() * 301));	// milisegundos entre pedido y pedido (entre 50 y 300)
+		
+		// PrintWriter conectado a la salida standar (stdout)
+		// Esto es lo que lee el siguiente proceso del pipeline
+		try (PrintWriter out = new PrintWriter(System.out, true)) {
+			
+			for (int i = 1; i <= totalPedidos; i++) {
+				String pedido = "Pedido-" + i;
+				
+				//Enviamos el pedido al siguiente proceso
+				out.println(pedido);
+				
+				//Lo notificamos por stderr para que se vea en consola
+				System.err.println("[Cliente] Pedido enviado: " + pedido);
+				Thread.sleep(pausaEntrePedidos);
+				
+			}
+			
+			// Cuando ya no hay más pedidos, enviamos la señal de fin
+			out.println(FIN);
+			System.err.println("[Cliente] Señal de FIN");
+			
+		}
+		
+
+	}
+
+}

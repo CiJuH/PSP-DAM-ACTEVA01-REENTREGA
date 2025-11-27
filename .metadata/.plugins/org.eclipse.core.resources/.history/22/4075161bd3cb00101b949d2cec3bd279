@@ -1,0 +1,15 @@
+import java.io.PrintWriter;
+import java.math.random;
+
+public class Cliente {
+
+	// Señal que indica que no habrá más pedidos
+	public static final String FIN = "__FIN__";
+
+	public static void main(String[] args) {
+	
+		int totalPedidos = 
+
+	}
+
+}

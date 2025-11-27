@@ -1,0 +1,21 @@
+import java.io.File;
+
+public class Gestor {
+
+	public static void main(String[] args) {
+		
+		// Carpeta donde Eclipse genera los .class
+		File carpetaBin = new File("./bin").getAbsoluteFile();
+		
+		// Comando que conecta Cliente -> Cocinero -> Repartidor con Pipes
+		String pipelineCompleto = "java -cp . Cliente | java -cp . Cocinero | java -cp . Repartidor";
+		
+		ProcessBuilder pb = new ProcessBuilder("cmd.exe", "/c", pipelineCompleto);
+		
+		// Directorio de trabajo
+		pb.directory(carpetaBin);
+		
+
+	}
+
+}

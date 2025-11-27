@@ -1,0 +1,30 @@
+import java.io.PrintWriter;
+
+public class Cliente {
+
+	// Señal que indica que no habrá más pedidos
+	public static final String FIN = "__FIN__";
+
+	public static void main(String[] args) {
+	
+		int totalPedidos = (int)((Math.random()+5) * 21);	// número de pedidos que se generarán (entre 55 y 20)
+		long pausaEntrePedidos = (int)((Math.random()+50) * 301);	// milisegundos entre pedido y pedido (entre 50 y 300)
+		
+		// PrintWriter conectado a la salida standar (stdout)
+		// Esto es lo que lee el siguiente proceso del pipeline
+		try (PrintWriter out = new PrintWriter(System.out, true)) {
+			
+			for (int i = 1; i <= totalPedidos; i++) {
+				String pedido = "Pedido-" + i;
+				
+				//Enviamos el pedido al siguiente proceso
+				out.println(pedido);
+				
+			}
+			
+		}
+		
+
+	}
+
+}
